@@ -1,31 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="nsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06b6d4" />
-      <stop offset="50%" stop-color="#3b82f6" />
-      <stop offset="100%" stop-color="#8b5cf6" />
-    </linearGradient>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#030712" />
-      <stop offset="100%" stop-color="#0f172a" />
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-  </defs>
-  
-  <!-- Sleek dark badge with glowing gradient stroke -->
-  <rect width="100" height="100" rx="26" fill="url(#bgGrad)" stroke="url(#nsGrad)" stroke-width="4" />
-  
-  <!-- Subtle glowing dot top right -->
-  <circle cx="78" cy="22" r="4" fill="#06b6d4" />
-  
-  <!-- Monogram NS -->
-  <g filter="url(#glow)">
-    <!-- N -->
-    <path d="M 23 68 L 23 32 L 30 32 L 44 55 L 44 32 L 50 32 L 50 68 L 43 68 L 29 45 L 29 68 Z" fill="url(#nsGrad)" />
-    <!-- S -->
-    <path d="M 57 60 C 57 65 61 68 67 68 C 73 68 77 65 77 60 C 77 54 71 52 64 50 C 57 48 53 45 53 39 C 53 34 58 31 65 31 C 72 31 76 35 76 40 L 70 40 C 70 37 68 35 65 35 C 61 35 59 37 59 39 C 59 42 62 44 68 46 C 75 48 83 50 83 59 C 83 66 77 72 67 72 C 57 72 51 66 51 59 Z" fill="url(#nsGrad)" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#3d35f5"/>
+  <path transform="translate(8.597 43.397) scale(0.25273)" fill="#ffffff" d="M36.60-75L69.30-26.50L69.30-75L91.90-75L91.90 0L62.70 0L29-50L29 0L6.50 0L6.50-75L36.60-75ZM99.90-24.60L99.90-24.60L123.50-24.60Q123.90-22 126.05-20.05Q128.20-18.10 131.90-17.05Q135.60-16 140.60-16L140.60-16Q147.50-16 151.35-17.60Q155.20-19.20 155.20-22.50L155.20-22.50Q155.20-24.80 153-26.25Q150.80-27.70 144.30-28.20L144.30-28.20L131.10-29.30Q114.90-30.50 107.65-36.35Q100.40-42.20 100.40-52.10L100.40-52.10Q100.40-60.20 105.10-65.65Q109.80-71.10 118.20-73.90Q126.60-76.70 138-76.70L138-76.70Q149-76.70 157.55-73.60Q166.10-70.50 171.15-64.85Q176.20-59.20 176.70-51.70L176.70-51.70L153.10-51.70Q152.70-53.90 150.85-55.55Q149-57.20 145.60-58.10Q142.20-59 137.50-59L137.50-59Q131.30-59 127.65-57.50Q124.00-56 124.00-53L124.00-53Q124.00-50.80 126.15-49.40Q128.30-48 134.10-47.50L134.10-47.50L148.60-46.30Q159.40-45.50 166.05-42.95Q172.70-40.40 175.70-36.05Q178.70-31.70 178.70-25.10L178.70-25.10Q178.70-17.10 173.90-11.05Q169.10-5 160.45-1.65Q151.80 1.70 140.20 1.70L140.20 1.70Q128.30 1.70 119.30-1.60Q110.30-4.90 105.20-10.85Q100.10-16.80 99.90-24.60Z"/>
+  <circle cx="50.5" cy="13.5" r="3.6" fill="#ffffff"/>
 </svg>
