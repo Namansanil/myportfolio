@@ -43,4 +43,9 @@ describe('AI twin system prompt', () => {
     expect(prompt).toContain('SGPA 7.79');
     expect(prompt).not.toMatch(/\d{4}-\d{2}-\d{2}T/); // no timestamps
   });
+
+  it('knows every skill listed on the site', () => {
+    const prompt = buildTwinSystemPrompt();
+    for (const s of skills) expect(prompt).toContain(s.name);
+  });
 });

@@ -7,11 +7,11 @@ import { sfx } from '../lib/sound';
 export function Monogram({ size = 36 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
-      <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="11" fill="#0e1116" stroke="#0e1116" strokeWidth="1.5" />
-      <text x="20" y="25.5" textAnchor="middle" fontFamily="Unbounded Variable, sans-serif" fontWeight="700" fontSize="14" fill="#f4f2ec" letterSpacing="-0.5">
+      <rect width="40" height="40" rx="9.4" fill="#3d35f5" />
+      <text x="20" y="25.5" textAnchor="middle" fontFamily="Unbounded Variable, sans-serif" fontWeight="800" fontSize="14" fill="#ffffff" letterSpacing="-0.5">
         NS
       </text>
-      <circle cx="31" cy="9" r="2.2" fill="#3d35f5" />
+      <circle cx="31.6" cy="8.4" r="2.25" fill="#ffffff" />
     </svg>
   );
 }
