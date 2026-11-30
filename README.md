@@ -1,46 +1,85 @@
-# Getting Started with Create React App
+# Naman K Sanil — Neural Universe portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A scroll-driven 3D portfolio. One field of 14,000 particles changes shape as you scroll through the sections. It also has an AI twin powered by Claude, a ⌘K command palette with a hidden terminal, and live GitHub stats.
 
-## Available Scripts
+| Section | The particle field becomes… |
+| --- | --- |
+| Home | a brain, with synapses firing |
+| About | a wireframe data cube |
+| Skills | a constellation: one cluster per discipline, lit on hover |
+| Projects | a galaxy ring with holographic project panels in orbit |
+| Experience | a double helix with a band of light climbing it |
+| GitHub | a terrain whose ridges come from your real public activity |
+| Contact | an "NS" monogram that blows apart when you hover the email |
 
-In the project directory, you can run:
+## Stack
 
-### `npm start`
+- **Vite + React 19 + TypeScript**, Tailwind CSS v4
+- **3D:** three.js via `@react-three/fiber` and custom GLSL shaders, drawn as ink-on-paper particles (normal alpha blending, no post-processing)
+- **Look:** a light "lab paper" palette (warm paper `#f4f2ec`, ink `#0e1116`, electric-indigo accent `#3d35f5`, teal and violet); every color is a token in `src/styles/index.css`
+- **Motion:** Lenis smooth scroll and GSAP; Framer Motion for overlays
+- **State:** zustand, shared between the DOM and the render loop
+- **AI twin:** `@anthropic-ai/sdk` in a Vercel function (`api/chat.ts`), streaming
+- **Fonts:** self-hosted through Fontsource: Unbounded, Inter, JetBrains Mono
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Scripts
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+npm run dev        # http://localhost:5173. /api/* runs locally, no Vercel CLI needed
+npm test           # vitest: shapes, data integrity, API validation
+npm run build      # typecheck + production build to dist/
+npm run preview    # serve dist/ (static only; /api needs `npm run dev` or Vercel)
+```
 
-### `npm test`
+## Editing content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Every word on the site lives in **`src/data/profile.ts`**: projects, metrics, timeline, skills, certifications and contact details. The page, the command palette, the terminal and the AI twin's system prompt (`src/data/twin.ts`) all read from it, so they never drift apart.
 
-### `npm run build`
+Still to fill in:
+- [ ] `socials.linkedin`: the LinkedIn buttons stay hidden while it's empty
+- [ ] `liveUrl` on each project, if it's public
+- [ ] Drop `resume.pdf` into `public/`. The Résumé button appears automatically once the file exists.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Environment variables
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Copy `.env.example` to `.env.local` for local dev, and add the same keys in **Vercel → Project → Settings → Environment Variables**.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Name | Needed for |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | The AI twin. Without it, the chat shows a friendly "offline, email me" state. |
+| `GITHUB_TOKEN` | Optional. Raises GitHub's rate limit for `/api/github`, which is also edge-cached for an hour. |
 
-### `npm run eject`
+The AI twin uses `claude-opus-5-5` at low effort with a cached system prompt. Replies are capped at 1,024 tokens, and each visitor's message at 500 characters. There is a best-effort rate limit per IP. **Set a monthly spend limit in the Anthropic Console** before you share the link widely. To make it cheaper, change `MODEL` in `api/chat.ts` to `claude-haiku-5-5`.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## Debug flags
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Add these to the URL:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+| Flag | Effect |
+| --- | --- |
+| `?reduced=1` | Static mode, as if the OS asked for reduced motion: no WebGL, no smooth scroll. |
+| `?lite=1` | 5,000 particles and no antialiasing, as on phones. |
+| `?debug` | Exposes the store as `window.__ns` and lets the scene's easing settle in throttled tabs. |
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Keyboard
 
-## Learn More
+- `⌘K` / `Ctrl K`: command palette
+- `` ` ``: terminal (`help`, `ls projects`, `cat mambojambo`, `sudo hire naman`, `matrix`…)
+- `Esc`: closes any overlay
+- `←` / `→`: switch projects inside a case study
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Deploying
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+The site is set up for Vercel (`vercel.json`): Vite framework preset, `dist/` output, long-lived caching for hashed assets, and the `api/` functions. Push to the connected repository, or run `vercel --prod`.
+
+## Structure
+
+```
+api/            Vercel functions: chat.ts (AI twin), github.ts (stats)
+src/data/       profile.ts (all content), twin.ts (AI system prompt)
+src/three/      Scene, NeuralField, shapes, shaders, keyframes, ProjectOrbit, ClusterLabels
+src/sections/   Hero, About, Skills, Projects, CaseStudy, Experience, GitHubStats, Contact, Footer
+src/components/ Nav, Preloader, CommandPalette, Terminal, AIChat, ChatLauncher, Cursor, Overlays
+src/lib/        scroll (Lenis+GSAP), store (zustand), sound (WebAudio), reveal, capabilities
+```
