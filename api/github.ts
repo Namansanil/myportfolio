@@ -1,4 +1,4 @@
-import { profile } from '../src/data/profile';
+import { profile } from '../src/data/profile.js';
 
 /**
  * GET /api/github — public GitHub profile stats, aggregated server-side and

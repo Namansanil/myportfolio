@@ -77,6 +77,7 @@ The site is set up for Vercel (`vercel.json`): Vite framework preset, `dist/` ou
 
 ```
 api/            Vercel functions: chat.ts (AI twin), github.ts (stats)
+tests/          API tests (kept out of api/, where every file becomes a function)
 src/data/       profile.ts (all content), twin.ts (AI system prompt)
 src/three/      Scene, NeuralField, shapes, shaders, keyframes, ProjectOrbit, ClusterLabels
 src/sections/   Hero, About, Skills, Projects, CaseStudy, Experience, GitHubStats, Contact, Footer

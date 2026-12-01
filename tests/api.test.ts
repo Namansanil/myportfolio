@@ -1,6 +1,7 @@
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { validateMessages } from './chat';
-import { aggregate } from './github';
+import { validateMessages } from '../api/chat';
+import { aggregate } from '../api/github';
 
 describe('validateMessages', () => {
   it('accepts a normal conversation', () => {
@@ -70,5 +71,25 @@ describe('github aggregate', () => {
     expect(stats.activityByDay[29]).toBe(1);
     expect(stats.activityByDay[27]).toBe(1);
     expect(stats.activity[0].detail).toBe('main');
+  });
+});
+
+describe('serverless import hygiene', () => {
+  // Vercel runs api/ as plain Node ESM ("type": "module"), which cannot resolve
+  // extensionless relative imports. Vite's dev server can, so this broke only in production.
+  const files = [
+    ...readdirSync('api').map((f) => `api/${f}`),
+    'src/data/profile.ts',
+    'src/data/twin.ts',
+  ].filter((f) => f.endsWith('.ts'));
+
+  it.each(files)('%s uses .js extensions on relative imports', (file) => {
+    const src = readFileSync(file, 'utf8');
+    const relative = [...src.matchAll(/from\s+'(\.{1,2}\/[^']+)'/g)].map((m) => m[1]);
+    for (const spec of relative) expect(spec, `${file} imports ${spec}`).toMatch(/\.js$/);
+  });
+
+  it('keeps only function entry points in api/', () => {
+    expect(readdirSync('api').filter((f) => /\.test\.|\.spec\./.test(f))).toEqual([]);
   });
 });

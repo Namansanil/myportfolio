@@ -1,4 +1,4 @@
-import { achievements, certifications, impactMetrics, profile, projects, skillCategories, skills, timeline } from './profile';
+import { achievements, certifications, impactMetrics, profile, projects, skillCategories, skills, timeline } from './profile.js';
 
 /**
  * The AI twin's system prompt, built deterministically from profile.ts.

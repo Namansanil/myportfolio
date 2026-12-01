@@ -1,5 +1,5 @@
 import Anthropic from '@anthropic-ai/sdk';
-import { buildTwinSystemPrompt, TWIN_LIMITS } from '../src/data/twin';
+import { buildTwinSystemPrompt, TWIN_LIMITS } from '../src/data/twin.js';
 
 /**
  * POST /api/chat — the portfolio's AI twin.
